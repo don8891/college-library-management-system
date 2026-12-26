@@ -13,9 +13,11 @@ app.use(express.json());
 app.use(cors());
 
 const bookRoutes  = require("./routes/bookRoutes");
+const studentRoutes= require("./routes/studentRoutes");
 
 
 app.use("/api/books",bookRoutes);
+app.use("api/students",studentRoutes);
 
 
 app.get('/',(req,res)=>{

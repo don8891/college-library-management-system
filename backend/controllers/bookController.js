@@ -119,6 +119,14 @@ const getBookById = async(req,res)=>{
 //UPDATE BOOK 
 const updateBook = async(req,res)=>{
     try{
+        const id = req.params.id;
+        if(!mongoose.Types.ObjectId.isValid(id)){
+            return res.status(400).json({
+                success : false,
+                message : "Invalid book id"
+            });
+        };
+        
         const book = await Book.findByIdAndUpdate(req.params.id , req.body,
             {
                 new:true,
@@ -149,6 +157,14 @@ const updateBook = async(req,res)=>{
 
 const deleteBook = async(req,res)=>{
     try{
+        const id = req.params.id;
+        if(!mongoose.Types.ObjectId.isValid(id)){
+            return res.status(400).json({
+                success : false,
+                message : "Invalid book id"
+            });
+        };
+        
         const book = await Book.findById(req.params.id);
         if(!book){
             return res.status(404).json({
