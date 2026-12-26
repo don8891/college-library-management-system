@@ -12,6 +12,11 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+const bookRoutes  = require("./routes/bookRoutes");
+
+
+app.use("/api/books",bookRoutes);
+
 
 app.get('/',(req,res)=>{
     res.send("Library Managemnet System API is running");
