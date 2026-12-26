@@ -1,6 +1,17 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express= require("express");
+const dotenv =require("dotenv");
+const cors = require("cors");
+const connectDB = require("./config/db");
+
+dotenv.config();
 const app = express();
+
 app.use(express.json());
+app.use(cors());
+
 
 app.get('/',(req,res)=>{
     res.send("Library Managemnet System API is running");
@@ -11,9 +22,21 @@ app.get('/api',(req,res)=>{
         success:true,
         message : "LMS backend is ready"
     });
-})
-
-app.listen(process.env.PORT||5000,()=>{
-    console.log("Server running on port 5000");
 });
 
+const startServer = async()=>{
+    try{
+    await connectDB();
+    
+    app.listen(process.env.PORT||5000,()=>{
+    console.log("Server running on port 5000");
+
+    });
+    }
+    catch(error){
+        console.error("Failed to start server :",error.message);
+        process.exit(1);
+    }
+
+};
+startServer();
