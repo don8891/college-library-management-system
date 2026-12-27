@@ -1,69 +1,75 @@
-import {useState,useEffect} from "react";
+
+import { useEffect, useState } from "react";
 import API from "../services/api";
 
-function Dashboard(){
-const[dashboard ,setDashboard]= useState(null);
-const[loading,setLoading] = useState(true);
-const[error,setError] = useState("");
+function Dashboard() {
 
-useEffect(()=>{
+  const [dashboard, setDashboard] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const fetchDashboard = async () => {
+    try {
+      const response = await API.get("/dashboard");
+      setDashboard(response.data.dashboard);
+    } catch (error) {
+      console.log(error);
+      alert("Failed to load dashboard");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     fetchDashboard();
-},[]);
+  }, []);
 
-const fetchDashboard = async() =>{
-    try{
-        const response = await API.get("/dashboard");
-        setDashboard(response.data.dashboard);
-    }
-    catch(error){
-        setError("Failed to load dashboard data");
-        console.log(error);
+  if (loading) {
+    return <h2>Loading Dashboard...</h2>;
+  }
 
-    }
-    finally{
-        setLoading(false);
+  if (!dashboard) {
+    return <h2>Unable to load dashboard data.</h2>;
+  }
 
-    }
-};
-if(loading){
-    return <h2> Loading dashboard ....</h2>
-}
-if(error){
-    return <h2>{error}</h2>
-}
-
-return (
+  return (
     <div>
-        <h1>Library Dashboard</h1>
-        <div>
-            <h3>Total Books</h3>
-            <p>{dashboard.totalBooks}</p>
-        </div>
-        <div>
-            <h3>Total Students</h3>
-            <p>{dashboard.totalStudents}</p>
-        </div>
-        <div>
-            <h3>Total Copies</h3>
-            <p>{dashboard.totalCopies}</p>
+      <h1>Library Dashboard</h1>
+
+      <div className="dashboard-cards">
+
+        <div className="dashboard-card">
+          <h3>Total Books</h3>
+          <h2>{dashboard.totalBooks}</h2>
         </div>
 
-        <div>
-            <h3>Available Copies</h3>
-            <p>{dashboard.availableCopies}</p>
+        <div className="dashboard-card">
+          <h3>Total Students</h3>
+          <h2>{dashboard.totalStudents}</h2>
         </div>
 
-        <div>
-            <h3>Currently Issued</h3>
-            <p>{dashboard.issuedBooks}</p>
+        <div className="dashboard-card">
+          <h3>Total Copies</h3>
+          <h2>{dashboard.totalCopies}</h2>
         </div>
 
-        <div>
-            <h3>Returned Books</h3>
-            <p>{dashboard.returnedBooks}</p>
+        <div className="dashboard-card">
+          <h3>Available Copies</h3>
+          <h2>{dashboard.availableCopies}</h2>
         </div>
+
+        <div className="dashboard-card">
+          <h3>Currently Issued</h3>
+          <h2>{dashboard.issuedBooks}</h2>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>Returned Books</h3>
+          <h2>{dashboard.returnedBooks}</h2>
+        </div>
+
+      </div>
     </div>
-);
+  );
 }
 
 export default Dashboard;
