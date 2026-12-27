@@ -14,10 +14,12 @@ app.use(cors());
 
 const bookRoutes  = require("./routes/bookRoutes");
 const studentRoutes= require("./routes/studentRoutes");
+const issueRoutes = require("./routes/issueRoutes");
 
 
 app.use("/api/books",bookRoutes);
 app.use("api/students",studentRoutes);
+app.use("api/issues",issueRoutes);
 
 
 app.get('/',(req,res)=>{
