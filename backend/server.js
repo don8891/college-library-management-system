@@ -15,11 +15,13 @@ app.use(cors());
 const bookRoutes  = require("./routes/bookRoutes");
 const studentRoutes= require("./routes/studentRoutes");
 const issueRoutes = require("./routes/issueRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 
 app.use("/api/books",bookRoutes);
-app.use("api/students",studentRoutes);
-app.use("api/issues",issueRoutes);
+app.use("/api/students",studentRoutes);
+app.use("/api/issues",issueRoutes);
+app.use("/api/dashboard",dashboardRoutes);
 
 
 app.get('/',(req,res)=>{
