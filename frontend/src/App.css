@@ -210,3 +210,9 @@ th {
 label{
   color:black;
 }
+.sideheading{
+  padding: 15px;
+}
+h1,h2{
+  color: black;
+}

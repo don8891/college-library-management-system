@@ -3,7 +3,7 @@ import {NavLink} from "react-router-dom";
 function Sidebar(){
     return (
         <div className = "sidebar">
-            <h2>LMS</h2>
+            <h3 className = "sideheading">LMS</h3>
 
             <nav>
                 <NavLink to ='/'>Dashboard</NavLink>

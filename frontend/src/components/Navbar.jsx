@@ -1,7 +1,7 @@
 function Navbar(){
     return(
         <div className = "navbar">
-            <h3>Library Management</h3>
+            <h2>Library Management System</h2>
 
         </div>
     );
